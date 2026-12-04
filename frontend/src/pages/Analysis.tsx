@@ -240,7 +240,7 @@ export function Analysis() {
         </div>
       </header>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[240px_minmax(0,1fr)_340px] lg:overflow-hidden">
+      <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[260px_minmax(0,1fr)_380px] lg:overflow-hidden">
         {/* left rail */}
         <aside className="order-3 overflow-visible border-t border-line bg-surface lg:order-none lg:border-r lg:border-t-0 lg:overflow-y-auto">
           <LeftRail
@@ -272,14 +272,14 @@ export function Analysis() {
         </aside>
 
         {/* center: player + timeline */}
-        <section className="order-1 flex min-h-[56vh] min-w-0 flex-col overflow-hidden lg:min-h-0 lg:order-none">
-          <div className="flex flex-1 items-center justify-center bg-ink/95 p-4">
+        <section className="order-1 flex min-h-[40vh] min-w-0 flex-col overflow-hidden lg:min-h-0 lg:order-none">
+          <div className="flex flex-1 items-center justify-center bg-ink/95 p-3">
             {videoSrc ? (
               <div className="relative inline-flex max-h-full max-w-full">
                 <video
                   ref={videoRef}
                   src={videoSrc}
-                  className="block max-h-full max-w-full rounded-lg"
+                  className="block max-h-full max-w-full rounded-lg lg:max-h-[66vh]"
                   onTimeUpdate={(e) => setCurrent(e.currentTarget.currentTime)}
                   onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
                   onPlay={() => setPlaying(true)}

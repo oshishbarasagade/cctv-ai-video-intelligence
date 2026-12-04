@@ -169,9 +169,49 @@ def dwell(video_id: str, uid: str = Depends(current_user_id)):
 def summary(video_id: str, uid: str = Depends(current_user_id)):
     """Auto-summary (Claude, grounded) + suggested questions from real data."""
     _own_video(video_id, uid)
-    from ..ai.reasoning import service
+    from ..ai.reasoning import service, _fmt_ts
     events = store.list_where("events", uid, "video_id=?", (video_id,), "start_time asc")
-    story = service.find_story({"events": events})
+    states = store.list_where("environment_states", uid, "video_id=?", (video_id,), "ts asc")
+    ocr = store.list_where("ocr_results", uid, "video_id=?", (video_id,), "ts asc")
+
+    # Build a CONCISE, grounded summary from real stats (not a per-event dump).
+    peaks = [int((s.get("state") or {}).get("people", 0) or 0) for s in states]
+    appeared = sum(1 for e in events if "appeared" in (e.get("description") or "").lower())
+    left = sum(1 for e in events if "left" in (e.get("description") or "").lower())
+    veh = [e for e in events if e["type"].startswith("VEHICLE")]
+    texts = [r.get("text") for r in ocr if r.get("text")]
+    last_ts = max((e["start_time"] for e in events), default=0)
+
+    fact_bits = []
+    if peaks:
+        peak_val = max(peaks)
+        peak_ts = states[peaks.index(peak_val)]["ts"]
+        fact_bits.append(f"People on screen ranged from {min(peaks)} to {peak_val} "
+                         f"(peak around {_fmt_ts(peak_ts)}; started {peaks[0]}, ended {peaks[-1]}).")
+    fact_bits.append(f"{len(events)} events over ~{_fmt_ts(last_ts)} "
+                     f"({appeared} people entered, {left} left view).")
+    if veh:
+        fact_bits.append(f"{len(veh)} vehicle events.")
+    if texts:
+        uniq = list(dict.fromkeys(texts))[:4]
+        fact_bits.append("Visible text: " + ", ".join(f'"{t}"' for t in uniq) + ".")
+    facts = " ".join(fact_bits)
+
+    if service.llm_available and facts:
+        polished = service._llm(
+            "You are Subli, a CCTV analysis assistant. Write a 2-3 sentence plain-English "
+            "overview of what happened, using ONLY the facts given. Mention the peak and the "
+            "overall activity level. Do NOT list individual timestamps or events.",
+            facts)
+        summary_text = polished or facts
+    else:
+        summary_text = facts or "No analyzable activity was detected."
+
+    cites = []
+    if events:
+        cites.append({"ts": events[0]["start_time"], "type": events[0]["type"]})
+    if peaks:
+        cites.append({"ts": states[peaks.index(max(peaks))]["ts"], "type": "PEAK"})
 
     # suggested questions grounded in what data actually exists
     has = lambda t: store.count(t, uid, "video_id=?", (video_id,)) > 0
@@ -184,7 +224,7 @@ def summary(video_id: str, uid: str = Depends(current_user_id)):
         q.append("What text was visible?")
     if len(events) > 1:
         q.append("What changed over time?")
-    return {"summary": story["answer"], "citations": story.get("citations", []),
+    return {"summary": summary_text, "citations": cites,
             "suggested_questions": q[:5]}
 
 
