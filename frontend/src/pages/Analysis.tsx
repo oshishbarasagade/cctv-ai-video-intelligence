@@ -240,7 +240,7 @@ export function Analysis() {
         </div>
       </header>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[260px_minmax(0,1fr)_380px] lg:overflow-hidden xl:grid-cols-[300px_minmax(0,1fr)_460px] 2xl:grid-cols-[340px_minmax(0,1fr)_520px]">
+      <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[220px_minmax(0,1fr)_340px] lg:overflow-hidden">
         {/* left rail */}
         <aside className="order-3 overflow-visible border-t border-line bg-surface lg:order-none lg:border-r lg:border-t-0 lg:overflow-y-auto">
           <LeftRail
