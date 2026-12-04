@@ -5,6 +5,11 @@ import { supabase, googleAuthAvailable } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/misc";
+import { Play } from "lucide-react";
+
+// Shared read-only demo account — pre-loaded with an analyzed sample video.
+const DEMO_EMAIL = "demo@subli.app";
+const DEMO_PASSWORD = "SubliDemo2026!";
 
 export function Login() {
   const { login, signup } = useAuth();
@@ -15,6 +20,26 @@ export function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [demoBusy, setDemoBusy] = useState(false);
+
+  const tryDemo = async () => {
+    setError("");
+    setDemoBusy(true);
+    try {
+      let user;
+      try {
+        user = await login(DEMO_EMAIL, DEMO_PASSWORD);
+      } catch {
+        // First visit — create the shared demo account, then continue.
+        user = await signup("Demo User", DEMO_EMAIL, DEMO_PASSWORD);
+      }
+      navigate(user.onboarding_completed ? "/dashboard" : "/onboarding");
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setDemoBusy(false);
+    }
+  };
 
   const continueWithGoogle = async () => {
     setError("");
@@ -115,6 +140,22 @@ export function Login() {
               {mode === "login" ? "Sign in" : "Create account"}
             </Button>
           </form>
+
+          <div className="my-4 flex items-center gap-3 text-xs text-muted">
+            <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
+          </div>
+
+          <button
+            onClick={tryDemo}
+            disabled={demoBusy || busy}
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-danger/40 bg-danger/5 py-2.5 text-sm font-semibold text-danger transition hover:bg-danger/10 disabled:opacity-60"
+          >
+            {demoBusy ? <Spinner /> : <Play className="h-4 w-4" />}
+            Try the live demo
+          </button>
+          <p className="mt-1.5 text-center text-xs text-muted">
+            No sign-up — explore a pre-analyzed sample instantly.
+          </p>
 
           <p className="mt-4 text-center text-sm text-muted">
             {mode === "login" ? "No account? " : "Already have an account? "}
