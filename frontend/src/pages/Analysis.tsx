@@ -279,9 +279,15 @@ export function Analysis() {
                 <video
                   ref={videoRef}
                   src={videoSrc}
+                  autoPlay
+                  muted
+                  playsInline
                   className="block max-h-full max-w-full rounded-lg lg:max-h-[66vh]"
                   onTimeUpdate={(e) => setCurrent(e.currentTarget.currentTime)}
-                  onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+                  onLoadedMetadata={(e) => {
+                    setDuration(e.currentTarget.duration);
+                    e.currentTarget.play().catch(() => {});
+                  }}
                   onPlay={() => setPlaying(true)}
                   onPause={() => setPlaying(false)}
                 />
