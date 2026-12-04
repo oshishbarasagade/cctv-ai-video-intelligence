@@ -272,10 +272,10 @@ export function Analysis() {
         </aside>
 
         {/* center: player + timeline */}
-        <section className="order-1 flex min-h-[40vh] min-w-0 flex-col overflow-hidden lg:min-h-0 lg:order-none">
-          <div className="flex flex-1 items-center justify-center bg-ink/95 p-3">
+        <section className="order-1 flex min-h-[40vh] min-w-0 flex-col overflow-hidden bg-bg lg:min-h-0 lg:order-none">
+          <div className="flex flex-1 items-center justify-center p-3">
             {videoSrc ? (
-              <div className="relative inline-flex max-h-full max-w-full">
+              <div className="relative inline-flex max-h-full max-w-full overflow-hidden rounded-lg bg-ink shadow-card">
                 <video
                   ref={videoRef}
                   src={videoSrc}
