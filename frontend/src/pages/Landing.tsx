@@ -197,8 +197,8 @@ export function Landing() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-lg text-white/60">
-            Turn silent CCTV footage into structured, searchable, time-aware
-            intelligence — powered by real computer vision and grounded AI.
+            Stop scrubbing hours of CCTV. Upload a clip and <span className="text-white/90">ask what happened</span> —
+            Subli answers from real detections, with exact timestamps you can click.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
@@ -216,9 +216,19 @@ export function Landing() {
               <Play className="h-4 w-4" /> Try the demo
             </Link>
           </div>
-          <p className="mt-5 text-xs text-white/40">
-            No credit card · Powered by YOLOv8 · BLIP · Claude · Supabase
-          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-white/40">
+            <span className="inline-flex items-center gap-1.5">
+              <Check className="h-3.5 w-3.5 text-emerald-400" /> No credit card
+            </span>
+            <span className="hidden text-white/20 sm:inline">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" /> Privacy-first, no face recognition
+            </span>
+            <span className="hidden text-white/20 sm:inline">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <FileText className="h-3.5 w-3.5 text-[#fb7185]" /> Research-backed
+            </span>
+          </div>
         </div>
 
         {/* ---------- product preview ---------- */}
@@ -330,9 +340,9 @@ export function Landing() {
       <section className="mx-auto max-w-5xl px-6 py-16">
         <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
           {[
-            { v: 381, s: "", label: "detections / clip" },
-            { v: 9, s: "", label: "pipeline stages" },
-            { v: 384, s: "-d", label: "search embeddings" },
+            { v: 9, s: "", label: "AI pipeline stages" },
+            { v: 80, s: "+", label: "object classes detected" },
+            { v: 384, s: "-d", label: "semantic search space" },
             { v: 100, s: "%", label: "answers cite a source" },
           ].map((st, i) => (
             <Reveal key={st.label} delay={i * 90}>
@@ -412,6 +422,75 @@ export function Landing() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ================= CREDIBILITY / PROOF ================= */}
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <Reveal>
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-[#fb7185]">Proven, not promised</p>
+          <h2 className="mt-3 text-center text-4xl font-bold tracking-tight">Validated on real footage</h2>
+          <p className="mx-auto mt-3 max-w-xl text-center text-white/55">
+            Not a mockup. These numbers come from a single real surveillance clip run end-to-end through the live pipeline.
+          </p>
+        </Reveal>
+
+        <div className="mt-12 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+          {/* real run metrics */}
+          <Reveal>
+            <div className="h-full rounded-3xl border border-white/10 bg-white/[0.03] p-8">
+              <p className="text-xs font-semibold uppercase tracking-wide text-white/40">Single-clip run · warehouse CCTV</p>
+              <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-4">
+                {[
+                  { v: 4784, s: "", label: "objects detected" },
+                  { v: 171, s: "", label: "people tracked" },
+                  { v: 103, s: "", label: "events built" },
+                  { v: 100, s: "%", label: "answers cited" },
+                ].map((m) => (
+                  <div key={m.label}>
+                    <div className="bg-gradient-to-r from-[#fb7185] to-[#E11D48] bg-clip-text text-3xl font-extrabold text-transparent">
+                      <CountUp to={m.v} suffix={m.s} />
+                    </div>
+                    <p className="mt-1 text-xs text-white/50">{m.label}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-7 rounded-xl border border-white/10 bg-[#0c0709] p-4">
+                <p className="flex items-center gap-1.5 text-xs font-medium text-white/80">
+                  <MessageSquare className="h-3.5 w-3.5 text-[#fb7185]" /> Generated summary
+                </p>
+                <p className="mt-1.5 text-sm text-white/55">
+                  "33 people visible at 00:00, peaking at 61 by 00:22, before easing to 31 by 00:37."{" "}
+                  <span className="text-[#fb7185]">+103 cited timestamps</span>
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* research + differentiators */}
+          <Reveal delay={120}>
+            <div className="flex h-full flex-col gap-4">
+              <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#E11D48]/15 to-transparent p-6">
+                <FileText className="h-6 w-6 text-[#fb7185]" />
+                <h3 className="mt-3 font-semibold text-white">Research-backed</h3>
+                <p className="mt-1.5 text-sm text-white/55">
+                  The grounding methodology behind Subli is documented in a peer-reviewed publication (IJVAST).
+                </p>
+              </div>
+              {[
+                { icon: ScanEye, t: "Real models", d: "YOLOv8 + BLIP + EasyOCR — actual inference, never scripted detections." },
+                { icon: ShieldCheck, t: "Zero hallucination", d: "Claude answers only from stored analysis, or says it can't tell." },
+              ].map((x) => (
+                <div key={x.t} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                  <x.icon className="mt-0.5 h-5 w-5 shrink-0 text-[#fb7185]" />
+                  <div>
+                    <h3 className="font-semibold text-white">{x.t}</h3>
+                    <p className="mt-0.5 text-sm text-white/55">{x.d}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
