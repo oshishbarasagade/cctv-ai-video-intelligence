@@ -189,16 +189,16 @@ export function Landing() {
             AI Video Intelligence Platform
           </div>
 
-          <h1 className="mx-auto max-w-3xl text-5xl font-extrabold leading-[1.02] tracking-tight md:text-7xl">
-            See what your{" "}
+          <h1 className="mx-auto max-w-4xl text-5xl font-extrabold leading-[1.05] tracking-tight md:text-[5.25rem] md:leading-[1.03]">
+            Ask your footage{" "}
             <span className="text-shimmer bg-gradient-to-r from-[#fda4af] via-[#f43f5e] to-[#E11D48]">
-              videos say.
+              anything.
             </span>
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-lg text-white/60">
-            Stop scrubbing hours of CCTV. Upload a clip and <span className="text-white/90">ask what happened</span> —
-            Subli answers from real detections, with exact timestamps you can click.
+            Stop scrubbing hours of CCTV. Upload a clip, <span className="text-white/90">ask what happened</span>, and
+            get answers grounded in real detections — with exact timestamps you can click.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
@@ -526,7 +526,7 @@ export function Landing() {
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[#E11D48]/30 blur-3xl animate-glow" />
             <Zap className="mx-auto h-8 w-8 text-[#fb7185] animate-float" />
             <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">
-              Start seeing what your videos say.
+              Stop scrubbing. Start asking.
             </h2>
             <p className="mx-auto mt-4 max-w-md text-white/60">
               Upload a clip and watch real detections, events and answers appear in seconds.
