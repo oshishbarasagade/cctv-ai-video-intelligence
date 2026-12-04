@@ -240,9 +240,9 @@ export function Analysis() {
         </div>
       </header>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_340px]">
+      <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[240px_minmax(0,1fr)_340px] lg:overflow-hidden">
         {/* left rail */}
-        <aside className="hidden overflow-y-auto border-r border-line bg-surface lg:block">
+        <aside className="order-3 overflow-visible border-t border-line bg-surface lg:order-none lg:border-r lg:border-t-0 lg:overflow-y-auto">
           <LeftRail
             tab={tab} setTab={setTab}
             counts={{
@@ -272,7 +272,7 @@ export function Analysis() {
         </aside>
 
         {/* center: player + timeline */}
-        <section className="flex min-h-0 min-w-0 flex-col overflow-hidden">
+        <section className="order-1 flex min-h-[56vh] min-w-0 flex-col overflow-hidden lg:min-h-0 lg:order-none">
           <div className="flex flex-1 items-center justify-center bg-ink/95 p-4">
             {videoSrc ? (
               <div className="relative inline-flex max-h-full max-w-full">
@@ -357,7 +357,7 @@ export function Analysis() {
         </section>
 
         {/* right: AI insights */}
-        <aside className="hidden overflow-y-auto border-l border-line bg-surface lg:block">
+        <aside className="order-2 overflow-visible border-t border-line bg-surface lg:order-none lg:border-l lg:border-t-0 lg:overflow-y-auto">
           <RightPanel
             videoId={videoId!}
             captions={captions.data ?? []}
