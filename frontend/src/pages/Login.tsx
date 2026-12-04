@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/store/auth";
 import { supabase, googleAuthAvailable } from "@/lib/supabase";
+import { api } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/misc";
@@ -26,14 +27,20 @@ export function Login() {
     setError("");
     setDemoBusy(true);
     try {
-      let user;
       try {
-        user = await login(DEMO_EMAIL, DEMO_PASSWORD);
+        await login(DEMO_EMAIL, DEMO_PASSWORD);
       } catch {
         // First visit — create the shared demo account, then continue.
-        user = await signup("Demo User", DEMO_EMAIL, DEMO_PASSWORD);
+        await signup("Demo User", DEMO_EMAIL, DEMO_PASSWORD);
       }
-      navigate(user.onboarding_completed ? "/dashboard" : "/onboarding");
+      // Make sure there's a pre-analyzed sample to explore.
+      try {
+        const { data } = await api.get<{ projects: unknown[] }>("/projects");
+        if (!data.projects?.length) await api.post("/demo/seed");
+      } catch {
+        /* seeding is best-effort */
+      }
+      navigate("/dashboard");
     } catch (err) {
       setError((err as Error).message);
     } finally {
